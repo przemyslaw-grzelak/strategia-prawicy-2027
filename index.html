@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategia Polskiej Prawicy 2027 — Interaktywny Plan Działania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .tab-active {
+      border-bottom: 3px solid #1E3A5F;
+      color: #1E3A5F;
+      font-weight: 700;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F6F1] text-slate-800 font-sans antialiased">
+  <!-- Chosen Palette: Warm Neutral Editorial (#F8F6F1 warm ivory background, #FFFFFF card surfaces, #1E3A5F deep muted navy primary, #0F766E calm teal positive, #B91C1C muted crimson risk/distrust, #B45309 warm amber accent). -->
+  <!-- Application Structure Plan: A 5-section thematic Single Page Application with sticky top navigation (1. Diagnoza, 2. Inżynieria Wyborcza, 3. Socjologia i Zaufanie, 4. Ofensywa i Komunikacja, 5. Ekosystem i Harmonogram). Rather than mirroring the linear document chapters, this dashboard-driven architecture groups quantitative simulations, demographic insights, policy vectors, legal compliance, and phased execution into task-oriented views so users can compare scenarios and explore recommendations non-linearly. -->
+  <!-- Visualization & Content Choices: Report Data -> Goal -> Viz -> Interaction -> Justification -> Library:
+       1. Poll & Seat Projections (5 polls + Pollster 4-in-1 test) -> Compare -> Grouped Bar Chart -> Poll selector dropdown updates chart & KPI cards -> Clarifies d'Hondt effects and why 4-in-1 loses seats -> Chart.js (Canvas).
+       2. Trust vs Distrust (CBOS XII 2026) -> Compare/Inform -> Horizontal Grouped Bar Chart -> Sort toggle (balance vs trust) -> Highlights why Nawrocki and Bosak must lead communication -> Chart.js (Canvas).
+       3. Demographic Asymmetry (CBOS) -> Inform -> HTML/CSS Progress Bars -> Interactive target group cards -> Clearly visualizes gender and age gaps without clutter -> Tailwind CSS.
+       4. 100 Konkretów Audit (Demagog) -> Inform/Proportion -> Doughnut Chart -> Synchronized with 5-vector offensive selector -> Anchors pocketbook pressure in verified facts -> Chart.js (Canvas).
+       5. 13-Mandate PKW Shift & 2027 Roadmap & NGO Compliance -> Organize/Change -> Interactive Filterable Tables/Timelines -> Phase buttons & compliance toggle -> Turns dense legal/operational rules into an actionable toolkit -> Vanilla JS + Tailwind.
+       All visualizations strictly avoid SVG and Mermaid JS. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-[#1E3A5F] tracking-tight">Strategia Polskiej Prawicy 2027</h1>
+          <p class="text-xs text-stone-500">Interaktywna synteza raportu: stan na koniec grudnia 2026 r.</p>
+        </div>
+        <nav class="flex overflow-x-auto space-x-1 sm:space-x-4 text-sm whitespace-nowrap pb-1 md:pb-0" aria-label="Sekcje aplikacji">
+          <button type="button" data-tab="diagnoza" class="nav-btn tab-active px-2 py-2 text-stone-600 hover:text-[#1E3A5F] transition-colors">1. Diagnoza</button>
+          <button type="button" data-tab="inzynieria" class="nav-btn px-2 py-2 text-stone-600 hover:text-[#1E3A5F] transition-colors">2. Inżynieria Wyborcza</button>
+          <button type="button" data-tab="socjologia" class="nav-btn px-2 py-2 text-stone-600 hover:text-[#1E3A5F] transition-colors">3. Socjologia i Zaufanie</button>
+          <button type="button" data-tab="ofensywa" class="nav-btn px-2 py-2 text-stone-600 hover:text-[#1E3A5F] transition-colors">4. Ofensywa i Przekaz</button>
+          <button type="button" data-tab="ekosystem" class="nav-btn px-2 py-2 text-stone-600 hover:text-[#1E3A5F] transition-colors">5. NGO i Harmonogram</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <section id="tab-diagnoza" class="tab-panel fade-in space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-2xl font-bold text-[#1E3A5F] mb-2">Diagnoza sytuacji na koniec 2026 roku</h2>
+        <p class="text-stone-600 leading-relaxed max-w-4xl">
+          Ta sekcja prezentuje punkt wyjścia przed rokiem wyborczym 2027. Znajdziesz tu kluczowe wskaźniki poparcia i finansów publicznych oraz interaktywne zestawienie narracji rządu z jego pięcioma strukturalnymi słabościami. Zrozumienie tej diagnozy pozwala uniknąć kampanii przeciwko już rozbrojonym tezom i skupić presję na realnych podatnościach obozu rządzącego.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Suma 4 partii prawicy</div>
+          <div class="mt-2 text-3xl font-bold text-[#1E3A5F]">50,3%</div>
+          <div class="mt-1 text-xs text-stone-600">Średnia ważona (27 XII 2026) wśród zdecydowanych, lecz rozbita na 4 komitety.</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Deficyt budżetu 2027</div>
+          <div class="mt-2 text-3xl font-bold text-[#B91C1C]">281,2 mld zł</div>
+          <div class="mt-1 text-xs text-stone-600">7,1% PKB sektora GG; obsługa długu rośnie do 107 mld zł rocznie.</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Zysk KO po grudniu</div>
+          <div class="mt-2 text-3xl font-bold text-[#0F766E]">32,6%</div>
+          <div class="mt-1 text-xs text-stone-600">KPO (12,7 mld €), taryfy URE i wyłączenie z relokacji na 2027 poprawiły notowania.</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Ocena kierunku kraju</div>
+          <div class="mt-2 text-3xl font-bold text-[#B45309]">50% źle</div>
+          <div class="mt-1 text-xs text-stone-600">CBOS 130/2026: tylko 27% Polaków ocenia kierunek zmian jako dobry.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#1E3A5F]">Pięć strukturalnych pęknięć koalicji rządzącej</h3>
+            <p class="text-sm text-stone-500">Wybierz obszar, aby porównać narrację rządu z realną luką strategiczną.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="diagnoza-filters"></div>
+        </div>
+        <div id="diagnoza-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-amber-950">
+        <div class="font-bold mb-1">⚠ Główny paradoks wewnętrzny prawicy</div>
+        Mimo 50,3% łącznego poparcia i urzędu Prezydenta RP (Karol Nawrocki), największe od lat 90. rozdrobnienie (PiS, Konfederacja WiN, KKP, Rozwój Plus) oraz spory personalne sprawiają, że przy zjednoczeniu rządu prawica realnie ryzykuje utratę większości sejmowej w 2027 r.
+      </div>
+    </section>
+
+    <section id="tab-inzynieria" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-2xl font-bold text-[#1E3A5F] mb-2">Inżynieria wyborcza, PKW i lekcje z Europy</h2>
+        <p class="text-stone-600 leading-relaxed max-w-4xl">
+          W polskim systemie d'Hondta o większości decyduje koncentracja głosów oraz uniknięcie progów 5% i 8%. W tej sekcji możesz przełączać się między grudniowymi sondażami, zobaczyć dlaczego jedna lista wszystkich czterech partii (4-w-1) jest pułapką, przeanalizować przesunięcie 13 mandatów przez PKW oraz sprawdzić wnioski z kampanii europejskich z lat 2022–2026.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#1E3A5F]">Symulacja sondaży i mandatów (4 listy)</h3>
+              <p class="text-xs text-stone-500">Wybierz pomiar z grudnia 2026 r., aby zaktualizować wykres.</p>
+            </div>
+            <select id="poll-selector" class="border border-stone-300 rounded-lg px-3 py-1.5 text-sm bg-stone-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+              <option value="avg">Średnia AtlasPolityczny (27.12)</option>
+              <option value="us">United Surveys / WP (18–19.12)</option>
+              <option value="pollster">Pollster / SE (9–10.12)</option>
+              <option value="ibris">IBRiS / Rz (4–5.12)</option>
+              <option value="cbos">CBOS Flash 44/2026 (3.12)</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="pollChart"></canvas>
+          </div>
+          <div id="poll-summary" class="mt-4 grid grid-cols-3 gap-2 text-center text-sm bg-stone-50 rounded-lg p-3 border border-stone-200"></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col">
+          <h3 class="text-lg font-bold text-[#1E3A5F]">Test Pollster: Pułapka jednej listy (4-w-1)</h3>
+          <p class="text-xs text-stone-500 mb-4">Porównanie startu osobnego i jednej wspólnej listy prawicy na tej samej próbie (9–10 XII 2026).</p>
+          <div class="chart-container">
+            <canvas id="consolidationChart"></canvas>
+          </div>
+          <div class="mt-4 text-xs text-stone-600 bg-stone-50 rounded-lg p-3 border border-stone-200 leading-relaxed">
+            <strong>Wniosek kluczowy:</strong> Połączenie wszystkich czterech partii w jedną listę obniżyło poparcie prawicy o <strong>6,36 pkt proc.</strong> (z 50,41% do 44,05%) i zredukowało jej wynik z <strong>246 do 216 mandatów</strong>. Optymalny jest model <strong>Dwóch Filarów (lub 2+1 z paktem o nieagresji)</strong> rejestrowany jako komitety partyjne (próg 5% zamiast 8%) plus <strong>Pakt Senacki Prawicy</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-[#1E3A5F] mb-2">Korekta okręgów PKW: 13 mandatów w ruchu</h3>
+          <p class="text-sm text-stone-600 mb-4">Do <strong>15 maja 2027 r.</strong> Sejm może zaktualizować podział mandatów. Ciężar przesuwa się ze wschodu do pasów podmiejskich (gdzie silny był Karol Nawrocki w 2025 r.).</p>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="bg-teal-50 border border-teal-200 rounded-lg p-3">
+              <div class="font-bold text-teal-900 mb-2">▲ Zyskujące mandaty</div>
+              <ul class="space-y-1 text-teal-800">
+                <li class="flex justify-between"><span>Warszawa II (okr. 20)</span><strong>+3</strong></li>
+                <li class="flex justify-between"><span>Wrocław (pierścień)</span><strong>+2</strong></li>
+                <li class="flex justify-between"><span>Kraków II</span><strong>+1</strong></li>
+                <li class="flex justify-between"><span>Rzeszów / Konin / Słupsk</span><strong>po +1</strong></li>
+              </ul>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+              <div class="font-bold text-red-900 mb-2">▼ Tracące mandaty</div>
+              <ul class="space-y-1 text-red-800">
+                <li class="flex justify-between"><span>Lublin</span><strong>-1</strong></li>
+                <li class="flex justify-between"><span>Chełm</span><strong>-1</strong></li>
+                <li class="flex justify-between"><span>Kielce</span><strong>-1</strong></li>
+                <li class="flex justify-between"><span>Tradycyjne bastiony wsch.</span><strong>reorientacja</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-[#1E3A5F] mb-2">Lekcje z Europy (2022–2026)</h3>
+          <p class="text-sm text-stone-600 mb-3">Kliknij kraj, aby poznać kluczowy mechanizm i bezpośrednią lekcję dla Polski.</p>
+          <div id="euro-buttons" class="flex flex-wrap gap-2 mb-3"></div>
+          <div id="euro-detail" class="bg-stone-50 border border-stone-200 rounded-lg p-4 text-sm text-slate-700 leading-relaxed min-h-[115px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-socjologia" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-2xl font-bold text-[#1E3A5F] mb-2">Socjologia wyborcza i architektura zaufania</h2>
+        <p class="text-stone-600 leading-relaxed max-w-4xl">
+          Jeden punkt procentowy w wyborach 2027 r. to około 204 tys. głosów, a wybory prezydenckie 2025 rozstrzygnęła przewaga 369 591 głosów. Ta sekcja zestawia grudniowy ranking zaufania CBOS, kluczową asymetrię demograficzną oraz cztery grupy docelowe, od których zależy zdobycie brakujących głosów bez wywoływania efektu bumerangu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#1E3A5F]">Zaufanie vs nieufność (CBOS, grudzień 2026)</h3>
+              <p class="text-xs text-stone-500">Porównanie kluczowych liderów: tylko Karol Nawrocki (+14) i Krzysztof Bosak (+5) mają dodatni bilans.</p>
+            </div>
+            <div class="flex gap-1 text-xs">
+              <button type="button" id="sort-balance" class="px-3 py-1 rounded bg-[#1E3A5F] text-white font-medium">Wg bilansu</button>
+              <button type="button" id="sort-trust" class="px-3 py-1 rounded bg-stone-200 text-stone-700 font-medium">Wg zaufania</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="trustChart"></canvas>
+          </div>
+          <div class="mt-3 text-xs text-stone-500">
+            Politycy z nieufnością bliską lub wyższą niż 50% (Kaczyński 58%, Braun 58%, Morawiecki 49%, Czarnek 49%) powinni mobilizować rdzeń, nie będąc jedyną twarzą przekazu do wahających się.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-[#1E3A5F]">Asymetria demograficzna (CBOS)</h3>
+          <p class="text-xs text-stone-500">Strukturalne luki wyjaśniające, dlaczego spokojny ton i merytoryczne liderki są kluczowe.</p>
+
+          <div class="border border-stone-200 rounded-lg p-3">
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Kobiety w elektoracie KO</span>
+              <span class="text-[#0F766E]">62%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-[#0F766E] h-2.5 rounded-full" style="width: 62%"></div>
+            </div>
+          </div>
+
+          <div class="border border-stone-200 rounded-lg p-3">
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Mężczyźni w Konfederacji WiN</span>
+              <span class="text-[#1E3A5F]">76%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-[#1E3A5F] h-2.5 rounded-full" style="width: 76%"></div>
+            </div>
+          </div>
+
+          <div class="border border-stone-200 rounded-lg p-3">
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Wyborcy 55+ w elektoracie PiS</span>
+              <span class="text-[#1E3A5F]">59%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-[#1E3A5F] h-2.5 rounded-full" style="width: 59%"></div>
+            </div>
+          </div>
+
+          <div class="border border-stone-200 rounded-lg p-3">
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Młodzi 18–34 wśród niezdecydowanych</span>
+              <span class="text-[#0F766E]">31%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-[#0F766E] h-2.5 rounded-full" style="width: 31%"></div>
+            </div>
+            <div class="text-[11px] text-stone-500 mt-1">(w populacji ogólnej: 22%)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
+          <div class="text-sm font-bold text-[#1E3A5F] mb-1">1. Kobiety 25–49 lat</div>
+          <p class="text-xs text-stone-600 leading-relaxed">69% odmawiających odpowiedzi w sondażach to kobiety. Skuteczny jest pozytywny, merytoryczny ton o zdrowiu (priorytet dla 92% Polaków), szkołach i kosztach mieszkania.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
+          <div class="text-sm font-bold text-[#1E3A5F] mb-1">2. Dawna Trzecia Droga i młodzi</div>
+          <p class="text-xs text-stone-600 leading-relaxed">1,5–2 mln umiarkowanych wyborców szuka nowej reprezentacji. Wśród niezdecydowanych Nawrocki wygrywa z Tuskiem 41% do 26% (United Surveys).</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
+          <div class="text-sm font-bold text-[#1E3A5F] mb-1">3. Kryzys dyskursu (53%)</div>
+          <p class="text-xs text-stone-600 leading-relaxed">53% Polaków ucieka przed polityką, a 49% czuje rozczarowanie. Fakty podawane przez niezależnych ekspertów omijają partyjny odruch odrzucenia.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
+          <div class="text-sm font-bold text-[#1E3A5F] mb-1">4. Metoda deep canvassing</div>
+          <p class="text-xs text-stone-600 leading-relaxed">Badania Kalli i Broockmana pokazują, że klasyczne spoty mają bliski zeru efekt perswazyjny. Trwałą zmianę postaw daje spokojna, nieoceniająca rozmowa bezpośrednia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ofensywa" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-2xl font-bold text-[#1E3A5F] mb-2">Doktryna skalibrowanej presji: 5 wektorów ofensywy</h2>
+        <p class="text-stone-600 leading-relaxed max-w-4xl">
+          Empiryczne badania wyborów hiszpańskich (2023) dowiodły, że agresywne ataki personalne wywołują efekt bumerangu i mobilizują elektorat władzy, podczas gdy emocja spokoju niemal czterokrotnie zwiększa szanse głosu na opozycję. Wybierz jeden z pięciu wektorów, aby zobaczyć twarde fakty, pułapki weryfikacyjne oraz konstruktywną ramę pozytywną.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap gap-2 mb-5" id="vector-tabs"></div>
+          <div id="vector-content" class="space-y-4"></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col">
+          <h3 class="text-lg font-bold text-[#1E3A5F]">Audyt „100 Konkretów” (Demagog)</h3>
+          <p class="text-xs text-stone-500 mb-4">Stan realizacji po 3 latach rządów koalicji (wyłącznie w pełni spełnione: 17/100).</p>
+          <div class="chart-container" style="height: 260px;">
+            <canvas id="konkretyChart"></canvas>
+          </div>
+          <div class="mt-4 bg-stone-50 border border-stone-200 rounded-lg p-3 text-xs text-stone-600">
+            <strong>Higiena art. 111 KW (tryb wyborczy 24h):</strong> każda teza o budżecie, 39 mld zł z prywatyzacji czy ETS2 musi być oparta na dokumencie urzędowym i oddzielać fakt od oceny politycznej.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ekosystem" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-2xl font-bold text-[#1E3A5F] mb-2">Ekosystem stowarzyszeń i harmonogram 2027</h2>
+        <p class="text-stone-600 leading-relaxed max-w-4xl">
+          Od jesieni 2025 r., po wejściu w życie rozporządzenia UE 2024/900 oraz zakazie reklam politycznych na platformach Meta i Google, główną walutą kampanii staje się organiczne krótkie wideo (TikTok, Reels, Shorts) oraz lokalna sieć obywatelska. Poniżej znajdziesz filtr faz harmonogramu na rok 2027 oraz rygorystyczną tabelę zgodności prawnej (twardy „mur chiński”).
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <h3 class="text-lg font-bold text-[#1E3A5F]">Harmonogram operacyjny (styczeń – jesień 2027)</h3>
+          <div class="flex flex-wrap gap-2" id="phase-filters"></div>
+        </div>
+        <div id="timeline-content" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-[#1E3A5F] mb-3">Sześć legalnych dźwigni dla małych stowarzyszeń</h3>
+          <ul class="space-y-2.5 text-sm text-stone-700">
+            <li class="flex gap-2"><span class="text-[#1E3A5F] font-bold">1.</span><span><strong>„Wyspy Obywatelskie”</strong> — lokalne koła bez partyjnego szyldu w powiatach i gminach podmiejskich (na wzór węgierski).</span></li>
+            <li class="flex gap-2"><span class="text-[#1E3A5F] font-bold">2.</span><span><strong>Obywatelski Audyt Państwa</strong> — wnioski o informację publiczną (np. o listę spółek za 39 mld zł z prywatyzacji i lokalny koszt ETS2).</span></li>
+            <li class="flex gap-2"><span class="text-[#1E3A5F] font-bold">3.</span><span><strong>Ponadpartyjne think tanki</strong> — raporty eksperckie docierające do mediów głównego nurtu (TVN, Polsat, TVP).</span></li>
+            <li class="flex gap-2"><span class="text-[#1E3A5F] font-bold">4.</span><span><strong>Inicjatywy ustawodawcze (100 tys.)</strong> i uchwałodawcze (od 100 podpisów) wiosną 2027 r. przed formalną kampanią.</span></li>
+            <li class="flex gap-2"><span class="text-[#1E3A5F] font-bold">5.</span><span><strong>Organiczne krótkie wideo (SFPV)</strong> — autentyczne nagrania 30–60 s na TikTok/Reels/Shorts omijające zakaz reklam Meta i Google.</span></li>
+            <li class="flex gap-2"><span class="text-[#1E3A5F] font-bold">6.</span><span><strong>Obserwatorzy (art. 103c) i mężowie zaufania (art. 103a)</strong> — cel: min. 25 tys. przeszkolonych osób w komisjach wyborczych.</span></li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-[#1E3A5F]">Mur chiński i zgodność z PKW</h3>
+            <div class="flex gap-1 text-xs">
+              <button type="button" id="comp-allowed" class="px-2.5 py-1 rounded bg-[#0F766E] text-white font-medium">Dozwolone</button>
+              <button type="button" id="comp-forbidden" class="px-2.5 py-1 rounded bg-stone-200 text-stone-700 font-medium">Zabronione</button>
+            </div>
+          </div>
+          <div id="compliance-list" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-stone-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>Opracowanie interaktywne na podstawie raportu strategicznego „Plan działania dla polskiej prawicy przed wyborami parlamentarnymi 2027”.</span>
+      <span>Dane źródłowe: CBOS, Pollster, IBRiS, United Surveys, PKW, GUS, Demagog, Eurostat (stan na XII 2026).</span>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      activeTab: 'diagnoza',
+      diagnozaFilter: 'wszystkie',
+      selectedPoll: 'avg',
+      trustSort: 'balance',
+      selectedEuro: 'Włochy',
+      selectedVector: 'konkrety',
+      selectedPhase: 'wszystkie',
+      complianceMode: 'allowed'
+    };
+
+    const diagnozaData = [
+      {
+        area: 'Koalicja',
+        label: 'Rozkład poparcia koalicji',
+        narrative: 'KO prowadzi w sondażach (30,2%–35,2% w badaniach z XII 2026 r.).',
+        gap: 'Zaplecze Tuska eroduje: Polska 2050 spadła do 0,2%–1,7% po rozłamie, PSL jest w średniej pod progiem (4,2%), a Partia Razem opuściła obóz rządzący.'
+      },
+      {
+        area: 'Finanse',
+        label: 'Finanse publiczne i majątek SP',
+        narrative: 'Rząd promuje budżet na 2027 r. jako „budżet bezpieczeństwa i inwestycji”.',
+        gap: 'Deficyt 281,2 mld zł (7,1% PKB), obsługa długu 107 mld zł, dług PDP 54,7% PKB (blisko progu 55%), obniżka ratingu Moody\'s do A3 i 39 mld zł z prywatyzacji bez listy spółek.'
+      },
+      {
+        area: 'Portfele',
+        label: 'Portfele Polaków i firmy',
+        narrative: 'Spadek ogólnej inflacji do 3,1% r/r oraz stabilizacja taryf URE na 2027 r.',
+        gap: 'Mieszkanie i energia +5,8% r/r, 7. najdroższy prąd dla gospodarstw w UE, 24% Polaków ocenia sytuację gorzej niż w styczniu, rejestracje firm spadły o 9,2% r/r.'
+      },
+      {
+        area: 'UE',
+        label: 'Polityka UE: ETS2 i Mercosur',
+        narrative: 'Rząd akcentuje wypłatę KPO i roczne wyłączenie z relokacji migrantów na 2027 r.',
+        gap: 'ETS2 ruszy w 2028 r. (+2–3 tys. zł rocznie dla 4-osobowej rodziny). Tymczasowe stosowanie UE–Mercosur trwa od maja 2026 r. bez klauzul lustrzanych.'
+      },
+      {
+        area: 'Praworządność',
+        label: 'Praworządność i bezpieczeństwo',
+        narrative: 'Rząd powołuje się na wyrok ETPCz Botor przeciwko Polsce (3 XII 2026).',
+        gap: 'Dwuwładza w TK budzi wątpliwości nawet HFPC, 106 wezwań do sędziów SN grozi zatorami, a w bezpieczeństwie prezydent Nawrocki utrzymuje kluczowy kanał z USA.'
+      }
+    ];
+
+    const pollData = {
+      avg: {
+        title: 'Średnia AtlasPolityczny (27.12)',
+        labels: ['KO', 'PiS', 'Konf. WiN', 'KKP', 'Lewica', 'Rozwój Plus', 'PSL', 'Razem'],
+        values: [32.6, 23.0, 13.2, 8.9, 6.1, 5.2, 4.2, 5.2],
+        rightPct: '50,3%',
+        rightSeats: '243',
+        govSeats: '210'
+      },
+      us: {
+        title: 'United Surveys / WP (18–19.12)',
+        labels: ['KO', 'PiS', 'Konf. WiN', 'KKP', 'Lewica', 'Rozwój Plus', 'PSL', 'Razem'],
+        values: [31.6, 18.6, 11.6, 8.9, 7.0, 6.5, 5.4, 4.7],
+        rightPct: '45,6%',
+        rightSeats: '225–231',
+        govSeats: '229–235'
+      },
+      pollster: {
+        title: 'Pollster / SE (9–10.12)',
+        labels: ['KO', 'PiS', 'Konf. WiN', 'KKP', 'Lewica', 'Rozwój Plus', 'PSL', 'Razem'],
+        values: [31.39, 24.79, 13.19, 7.84, 6.63, 4.59, 5.13, 5.02],
+        rightPct: '50,41%',
+        rightSeats: '246',
+        govSeats: '207'
+      },
+      ibris: {
+        title: 'IBRiS / Rz (4–5.12)',
+        labels: ['KO', 'PiS', 'Konf. WiN', 'KKP', 'Lewica', 'Rozwój Plus', 'PSL', 'Razem'],
+        values: [30.2, 18.7, 13.6, 8.9, 6.8, 6.0, 4.6, 4.6],
+        rightPct: '47,2%',
+        rightSeats: '245',
+        govSeats: '215'
+      },
+      cbos: {
+        title: 'CBOS Flash 44/2026 (3.12)',
+        labels: ['KO', 'PiS', 'Konf. WiN', 'KKP', 'Lewica', 'Rozwój Plus', 'PSL', 'Razem'],
+        values: [32.3, 22.9, 16.5, 7.9, 3.7, 3.4, 4.4, 5.8],
+        rightPct: '50,7%',
+        rightSeats: '251',
+        govSeats: '192'
+      }
+    };
+
+    const trustRaw = [
+      { name: 'Karol Nawrocki', trust: 50, distrust: 36, balance: 14 },
+      { name: 'Krzysztof Bosak', trust: 35, distrust: 30, balance: 5 },
+      { name: 'Donald Tusk', trust: 37, distrust: 49, balance: -12 },
+      { name: 'Sławomir Mentzen', trust: 27, distrust: 42, balance: -15 },
+      { name: 'Mateusz Morawiecki', trust: 29, distrust: 49, balance: -20 },
+      { name: 'Przemysław Czarnek', trust: 20, distrust: 49, balance: -29 },
+      { name: 'Jarosław Kaczyński', trust: 25, distrust: 58, balance: -33 },
+      { name: 'Grzegorz Braun', trust: 19, distrust: 58, balance: -39 }
+    ];
+
+    const euroLessons = {
+      'Włochy': {
+        title: 'Włochy — Giorgia Meloni (2022–2026)',
+        text: 'Stabilna koalicja 3 partii prawicy (FdI + Lega + FI). Klucz: pragmatyczny konserwatyzm wolnorynkowy, jednoznaczne wsparcie dla NATO i Ukrainy oraz czytelny podział stref wpływu.'
+      },
+      'Szwecja': {
+        title: 'Szwecja — Model Tidö (2022–2026)',
+        text: 'Rząd centroprawicy wspierany z zewnątrz przez Szwedzkich Demokratów na bazie kontraktu ustawowego, bez oddawania kluczowych resortów siłowych i MSZ skrzydłu radykalnemu.'
+      },
+      'Holandia': {
+        title: 'Holandia — Upadek rządu Schoofa (2025)',
+        text: 'Przestroga przed „Planem B” i szantażem koalicyjnym: rozpad własnego rządu przez ultimatum Wildersa obniżył wynik PVV z 37 do 26 mandatów i oddał władzę liberałom.'
+      },
+      'Austria': {
+        title: 'Austria — Fiasko FPÖ–ÖVP (II 2025)',
+        text: 'Mimo 1. miejsca FPÖ (~29%), brak minimalnego zaufania i maksymalistyczne spory o resorty skonsolidowały kordon sanitarny centrum i lewicy.'
+      },
+      'Hiszpania': {
+        title: 'Hiszpania — Efekt bumerangu (VII 2023)',
+        text: 'Badanie Frontiers in Political Science (2025): hasło „obalić sanchizm” wywołało strach i złość, zwiększając szanse głosu na PSOE (1,81x / 1,65x), podczas gdy „spokój” wspierał PP (3,92x).'
+      },
+      'Węgry': {
+        title: 'Węgry — Wyspy Tiszy (IV 2026)',
+        text: 'Partia Tisza zbudowała w 18 miesięcy ponad 2500 półautonomicznych lokalnych grup obywatelskich, które zastąpiły klasyczne struktury partyjne i uruchomiły uśpiony kapitał społeczny.'
+      }
+    };
+
+    const vectorsData = {
+      konkrety: {
+        label: '1. 100 Konkretów',
+        facts: 'Audyt Demagoga po 3 latach: tylko 17/100 obietnic w pełni zrealizowanych, 40 częściowo, 6 zamrożonych i 37 niezrealizowanych. Najbardziej bolesne: kwota wolna 60 tys. zł, 600 zł dopłaty do wynajmu, zniesienie limitów NFZ, odpolitycznienie SSP.',
+        trap: 'Unikać ogólnika „rząd nic nie zrobił” (kontra: OKI do 100 tys. zł, in vitro, podwyżki dla nauczycieli, bon senioralny). Pilnować trybu wyborczego 24h (art. 111 KW).',
+        frame: '„Umowa z obywatelem jest święta” — spokojne rozliczanie 10 najbardziej bolesnych obietnic kieszeniowych i zdrowotnych.'
+      },
+      finanse: {
+        label: '2. Deficyt i 39 mld zł',
+        facts: 'Deficyt 281,2 mld zł, obsługa długu 107 mld zł, dług PDP 54,7% PKB (0,3 pkt proc. od progu 55%), rating Moody\'s obniżony do A3. W budżecie wpisano 39 mld zł z prywatyzacji bez listy spółek i nabywców.',
+        trap: 'Nie twierdzić ogólnikowo „Tusk sprzedaje Orlen zagranicy” (MAP odpowie, że to transfery krajowe). Punktować wydrążenie kapitałowe spółek i przejadanie majątku na bieżące dziury.',
+        frame: '„Wspólna Karta Gospodarcza Prawicy”: synteza Powered by Poland (energia tańsza o 30% dla przemysłu, polonizacja zamówień) z deregulacją MŚP.'
+      },
+      ue: {
+        label: '3. ETS2 i Mercosur',
+        facts: 'ETS2 ruszy w 2028 r. (+2–3 tys. zł rocznie dla 4-osobowej rodziny). Tymczasowe stosowanie umowy UE–Mercosur trwa od 1 maja 2026 r. bez klauzul lustrzanych.',
+        trap: 'Pułapka Polexitu! 74,1%–82% Polaków chce pozostania w UE. Nie twierdzić też, że pakt migracyjny wymusza relokację już w 2027 r. (wyłączenie jest roczne).',
+        frame: '„Silna Polska w normalnej Europie — STOP ETS2, ochrona rolnictwa” przy poszanowaniu wspólnego rynku i strefy Schengen.'
+      },
+      prawo: {
+        label: '4. Praworządność i TK',
+        facts: 'Dwuwładza w TK budzi wątpliwości nawet HFPC, a 106 wezwań do sędziów SN na ponad 5 mln zł grozi paraliżem ok. 2/3 składu SN. 79% Polaków oczekuje sprawniejszych sądów.',
+        trap: 'Obrona personalnego status quo w TK/SN nie zyskuje większości (52,2% popiera zmiany wobec tzw. neosędziów w SN).',
+        frame: '„Reset prawny zamiast siły i przewlekłości”: obywatelsko-prezydencki projekt resetu TK + pełna cyfryzacja sądów.'
+      },
+      bezpieczenstwo: {
+        label: '5. Bezpieczeństwo i USA',
+        facts: 'Priorytet nr 2 Polaków (89% ważne). Prezydent Nawrocki po listopadowych incydentach potwierdził art. 5 NATO, centrum serwisowe PAC-3 w Polsce i rozmowy o stałej bazie USA. Opóźnienia w CPK i przesunięcie 1. bloku atomu na 2036 r.',
+        trap: 'Relatywizowanie rosyjskiego zagrożenia (74% niechęci wobec Rosjan) oraz zaprzeczanie widocznym pracom przygotowawczym w Choczewie i Baranowie.',
+        frame: '„Ambitna i bezpieczna Polska”: obecność USA + polonizacja zbrojeniówki oraz dyscyplina harmonogramów CPK, atomu i SMR-ów.'
+      }
+    };
+
+    const timelineData = [
+      {
+        phase: 'I',
+        period: 'Styczeń – Marzec 2027',
+        title: 'Faza I: Rozejm i Audyt',
+        party: 'Pakt o Nieagresji pod patronatem prezydenta Nawrockiego; minimum wobec Resetu TK i ETS2; zespoły compliance pod PKW.',
+        ngo: 'Aktualizacja statutów pod art. 103c KW; start ogólnopolskiej akcji wniosków o informację publiczną (39 mld zł, ETS2); pierwsze 500 kół.'
+      },
+      {
+        phase: 'II',
+        period: 'Kwiecień – Czerwiec 2027',
+        title: 'Faza II: Konsolidacja i Inicjatywa',
+        party: 'Decyzja o modelu Dwóch Bloków (lub 2+1) do końca maja; Pakt Senacki Prawicy (100 kandydatów); reakcja na korektę PKW (15 maja).',
+        ngo: 'Obywatelska inicjatywa ustawodawcza (cel >150 tys. podpisów ws. ETS2 i jawności SP); debaty think tanków; warsztaty wideo SFPV.'
+      },
+      {
+        phase: 'III',
+        period: 'Lipiec – Wrzesień 2027',
+        title: 'Faza III: Ofensywa Kieszeniowa',
+        party: 'Formalna kampania za twardym murem chińskim (art. 132 KW); przekaz „100 Konkretów vs Bezpieczny Portfel 2028”; ekspozycja Nawrockiego, Bosaka i ekspertek.',
+        ngo: 'Deep canvassing (wyłącznie jako osoby fizyczne) w pasach podmiejskich; fact-checking pod art. 111 KW; szkolenia 25 tys. obserwatorów.'
+      },
+      {
+        phase: 'IV',
+        period: 'Październik 2027 i Dzień Po',
+        title: 'Faza IV: Mobilizacja GOTV',
+        party: 'Operacja frekwencyjna (cel ≥72% w bastionach i pasach podmiejskich); prenegocjowana umowa koalicyjna (odrzucenie „Planu B”); pakiet na 100 dni.',
+        ngo: 'Pełna obecność w lokalach wyborczych i równoległa weryfikacja zdjęć protokołów; rola obywatelskiego zaplecza rozliczającego nowy rząd.'
+      }
+    ];
+
+    const complianceData = {
+      allowed: [
+        { area: 'Agitacja (Art. 132 § 5 KW)', desc: 'Nieodpłatne roznoszenie ulotek, pomoc biurowa i użyczenie prywatnego samochodu wyłącznie przez osoby fizyczne.' },
+        { area: 'Finansowanie partii', desc: 'Wpłaty wyłącznie od obywateli polskich stale mieszkających w RP, z weryfikacją przed zaksięgowaniem.' },
+        { area: 'Komunikacja cyfrowa (UE 2024/900)', desc: 'Organiczne publikacje wideo (TikTok, Reels, Shorts), newslettery, własne portale oraz jawna reklama w mediach krajowych.' },
+        { area: 'Działalność NGO', desc: 'Niezależna edukacja obywatelska, raporty gospodarcze, wnioski o informację publiczną, petycje i debaty bez agitacji komitetowej.' }
+      ],
+      forbidden: [
+        { area: 'Agitacja (Art. 132 § 5 KW)', desc: 'Jakiekolwiek świadczenia niepieniężne, opłacanie sal, banerów, plakatów czy grafik przez stowarzyszenia, fundacje lub firmy na rzecz komitetu.' },
+        { area: 'Finansowanie partii', desc: 'Wpłaty od osób niemieszkających stale w Polsce (powód odrzucenia sprawozdania KKP) oraz używanie 1,5% z OPP na finansowanie partii.' },
+        { area: 'Komunikacja cyfrowa (UE 2024/900)', desc: 'Obchodzenie zakazu reklam politycznych Meta/Google przez nieoznaczone profile „społeczne” oraz profilowanie na danych wrażliwych.' },
+        { area: 'Działalność NGO', desc: 'Współfinansowanie kampanii komitetów oraz skoordynowana płatna agitacja pod szyldem „kampanii społecznej”.' }
+      ]
+    };
+
+    let pollChartInstance = null;
+    let consolidationChartInstance = null;
+    let trustChartInstance = null;
+    let konkretyChartInstance = null;
+
+    function initTabs() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          state.activeTab = tab;
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('tab-active'));
+          btn.classList.add('tab-active');
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('tab-' + tab).classList.remove('hidden');
+          if (tab === 'inzynieria') {
+            renderPollChart();
+            renderConsolidationChart();
+          } else if (tab === 'socjologia') {
+            renderTrustChart();
+          } else if (tab === 'ofensywa') {
+            renderKonkretyChart();
+          }
+        });
+      });
+    }
+
+    function renderDiagnoza() {
+      const filtersEl = document.getElementById('diagnoza-filters');
+      const areas = ['wszystkie', ...diagnozaData.map(d => d.area)];
+      filtersEl.innerHTML = areas.map(a => `
+        <button type="button" data-area="${a}" class="diag-btn px-3 py-1 rounded-full text-xs font-medium transition-colors ${state.diagnozaFilter === a ? 'bg-[#1E3A5F] text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}">
+          ${a === 'wszystkie' ? 'Wszystkie (5)' : a}
+        </button>
+      `).join('');
+
+      filtersEl.querySelectorAll('.diag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.diagnozaFilter = btn.dataset.area;
+          renderDiagnoza();
+        });
+      });
+
+      const list = state.diagnozaFilter === 'wszystkie'
+        ? diagnozaData
+        : diagnozaData.filter(d => d.area === state.diagnozaFilter);
+
+      document.getElementById('diagnoza-cards').innerHTML = list.map(d => `
+        <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/70">
+          <div class="text-sm font-bold text-[#1E3A5F] mb-2">${d.label}</div>
+          <div class="text-xs text-stone-500 uppercase font-semibold">Narracja rządu</div>
+          <p class="text-sm text-stone-700 mb-3">${d.narrative}</p>
+          <div class="text-xs text-[#B91C1C] uppercase font-semibold">Rzeczywista luka strategiczna</div>
+          <p class="text-sm text-slate-800">${d.gap}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPollChart() {
+      const data = pollData[state.selectedPoll];
+      const ctx = document.getElementById('pollChart').getContext('2d');
+      const colors = ['#0F766E', '#1E3A5F', '#2563EB', '#475569', '#B91C1C', '#0284C7', '#65A30D', '#9333EA'];
+      if (pollChartInstance) pollChartInstance.destroy();
+      pollChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            label: 'Poparcie (%)',
+            data: data.values,
+            backgroundColor: colors,
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: { label: c => `${c.parsed.y}%` }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 38, ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+
+      document.getElementById('poll-summary').innerHTML = `
+        <div>
+          <div class="text-xs text-stone-500">Suma prawicy</div>
+          <div class="font-bold text-[#1E3A5F]">${data.rightPct}</div>
+        </div>
+        <div>
+          <div class="text-xs text-stone-500">Mandaty prawicy</div>
+          <div class="font-bold text-[#0F766E]">${data.rightSeats}</div>
+        </div>
+        <div>
+          <div class="text-xs text-stone-500">Mandaty koalicji</div>
+          <div class="font-bold text-[#B91C1C]">${data.govSeats}</div>
+        </div>
+      `;
+    }
+
+    function renderConsolidationChart() {
+      const ctx = document.getElementById('consolidationChart').getContext('2d');
+      if (consolidationChartInstance) consolidationChartInstance.destroy();
+      consolidationChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Prawica (%)', 'Koalicja (%)', 'Razem (%)'],
+          datasets: [
+            {
+              label: 'Start osobny (4 listy)',
+              data: [50.41, 44.57, 5.02],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 5
+            },
+            {
+              label: 'Jedna lista (4-w-1)',
+              data: [44.05, 48.42, 7.53],
+              backgroundColor: '#B45309',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y}%` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 58, ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    function renderEuro() {
+      const btnEl = document.getElementById('euro-buttons');
+      btnEl.innerHTML = Object.keys(euroLessons).map(k => `
+        <button type="button" data-country="${k}" class="euro-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${state.selectedEuro === k ? 'bg-[#1E3A5F] text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'}">
+          ${k}
+        </button>
+      `).join('');
+      btnEl.querySelectorAll('.euro-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedEuro = btn.dataset.country;
+          renderEuro();
+        });
+      });
+      const item = euroLessons[state.selectedEuro];
+      document.getElementById('euro-detail').innerHTML = `
+        <div class="font-bold text-[#1E3A5F] mb-1.5">${item.title}</div>
+        <p>${item.text}</p>
+      `;
+    }
+
+    function renderTrustChart() {
+      const sorted = [...trustRaw].sort((a, b) => state.trustSort === 'balance' ? b.balance - a.balance : b.trust - a.trust);
+      const ctx = document.getElementById('trustChart').getContext('2d');
+      if (trustChartInstance) trustChartInstance.destroy();
+      trustChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: sorted.map(r => `${r.name} (${r.balance > 0 ? '+' : ''}${r.balance})`),
+          datasets: [
+            {
+              label: 'Zaufanie (%)',
+              data: sorted.map(r => r.trust),
+              backgroundColor: '#0F766E',
+              borderRadius: 4
+            },
+            {
+              label: 'Nieufność (%)',
+              data: sorted.map(r => r.distrust),
+              backgroundColor: '#B91C1C',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.x}%` } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 68, ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    function renderVectors() {
+      const tabsEl = document.getElementById('vector-tabs');
+      tabsEl.innerHTML = Object.keys(vectorsData).map(k => `
+        <button type="button" data-vec="${k}" class="vec-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${state.selectedVector === k ? 'bg-[#1E3A5F] text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'}">
+          ${vectorsData[k].label}
+        </button>
+      `).join('');
+      tabsEl.querySelectorAll('.vec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedVector = btn.dataset.vec;
+          renderVectors();
+        });
+      });
+
+      const v = vectorsData[state.selectedVector];
+      document.getElementById('vector-content').innerHTML = `
+        <div class="border-l-4 border-[#1E3A5F] bg-stone-50 p-4 rounded-r-lg">
+          <div class="text-xs font-bold uppercase text-[#1E3A5F] mb-1">Twarde fakty i amunicja merytoryczna</div>
+          <p class="text-sm text-slate-800 leading-relaxed">${v.facts}</p>
+        </div>
+        <div class="border-l-4 border-[#B91C1C] bg-red-50/60 p-4 rounded-r-lg">
+          <div class="text-xs font-bold uppercase text-[#B91C1C] mb-1">Pułapka do uniknięcia</div>
+          <p class="text-sm text-slate-800 leading-relaxed">${v.trap}</p>
+        </div>
+        <div class="border-l-4 border-[#0F766E] bg-teal-50/60 p-4 rounded-r-lg">
+          <div class="text-xs font-bold uppercase text-[#0F766E] mb-1">Konstruktywna rama pozytywna</div>
+          <p class="text-sm text-slate-800 leading-relaxed">${v.frame}</p>
+        </div>
+      `;
+    }
+
+    function renderKonkretyChart() {
+      const ctx = document.getElementById('konkretyChart').getContext('2d');
+      if (konkretyChartInstance) konkretyChartInstance.destroy();
+      konkretyChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['W pełni (17)', 'Częściowo (40)', 'Zamrożone (6)', 'Niezrealizowane (37)'],
+          datasets: [{
+            data: [17, 40, 6, 37],
+            backgroundColor: ['#0F766E', '#B45309', '#64748B', '#B91C1C'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderTimeline() {
+      const filtersEl = document.getElementById('phase-filters');
+      const opts = ['wszystkie', 'I', 'II', 'III', 'IV'];
+      filtersEl.innerHTML = opts.map(o => `
+        <button type="button" data-phase="${o}" class="ph-btn px-3 py-1 rounded-full text-xs font-medium transition-colors ${state.selectedPhase === o ? 'bg-[#1E3A5F] text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}">
+          ${o === 'wszystkie' ? 'Cały rok 2027' : 'Faza ' + o}
+        </button>
+      `).join('');
+      filtersEl.querySelectorAll('.ph-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPhase = btn.dataset.phase;
+          renderTimeline();
+        });
+      });
+
+      const items = state.selectedPhase === 'wszystkie'
+        ? timelineData
+        : timelineData.filter(t => t.phase === state.selectedPhase);
+
+      document.getElementById('timeline-content').innerHTML = items.map(t => `
+        <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/70">
+          <div class="text-xs font-semibold text-[#B45309] uppercase">${t.period}</div>
+          <div class="text-base font-bold text-[#1E3A5F] mb-2">${t.title}</div>
+          <div class="text-xs font-semibold text-stone-500 uppercase">Partie i prezydent</div>
+          <p class="text-sm text-stone-700 mb-2">${t.party}</p>
+          <div class="text-xs font-semibold text-stone-500 uppercase">Małe stowarzyszenia i think tanki</div>
+          <p class="text-sm text-stone-700">${t.ngo}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCompliance() {
+      const items = complianceData[state.complianceMode];
+      const badgeClass = state.complianceMode === 'allowed' ? 'border-teal-200 bg-teal-50/60' : 'border-red-200 bg-red-50/60';
+      const titleClass = state.complianceMode === 'allowed' ? 'text-[#0F766E]' : 'text-[#B91C1C]';
+      document.getElementById('compliance-list').innerHTML = items.map(i => `
+        <div class="border rounded-lg p-3 ${badgeClass}">
+          <div class="font-bold text-xs uppercase ${titleClass} mb-1">${i.area}</div>
+          <div class="text-slate-800">${i.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('poll-selector').addEventListener('change', e => {
+      state.selectedPoll = e.target.value;
+      renderPollChart();
+    });
+
+    document.getElementById('sort-balance').addEventListener('click', () => {
+      state.trustSort = 'balance';
+      document.getElementById('sort-balance').className = 'px-3 py-1 rounded bg-[#1E3A5F] text-white font-medium';
+      document.getElementById('sort-trust').className = 'px-3 py-1 rounded bg-stone-200 text-stone-700 font-medium';
+      renderTrustChart();
+    });
+
+    document.getElementById('sort-trust').addEventListener('click', () => {
+      state.trustSort = 'trust';
+      document.getElementById('sort-trust').className = 'px-3 py-1 rounded bg-[#1E3A5F] text-white font-medium';
+      document.getElementById('sort-balance').className = 'px-3 py-1 rounded bg-stone-200 text-stone-700 font-medium';
+      renderTrustChart();
+    });
+
+    document.getElementById('comp-allowed').addEventListener('click', () => {
+      state.complianceMode = 'allowed';
+      document.getElementById('comp-allowed').className = 'px-2.5 py-1 rounded bg-[#0F766E] text-white font-medium';
+      document.getElementById('comp-forbidden').className = 'px-2.5 py-1 rounded bg-stone-200 text-stone-700 font-medium';
+      renderCompliance();
+    });
+
+    document.getElementById('comp-forbidden').addEventListener('click', () => {
+      state.complianceMode = 'forbidden';
+      document.getElementById('comp-forbidden').className = 'px-2.5 py-1 rounded bg-[#B91C1C] text-white font-medium';
+      document.getElementById('comp-allowed').className = 'px-2.5 py-1 rounded bg-stone-200 text-stone-700 font-medium';
+      renderCompliance();
+    });
+
+    initTabs();
+    renderDiagnoza();
+    renderEuro();
+    renderVectors();
+    renderTimeline();
+    renderCompliance();
+  </script>
+</body>
+</html>
